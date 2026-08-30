@@ -1,25 +1,35 @@
 # Roadmap
 
-This page is a placeholder for the public roadmap.
+The roadmap follows evidence from real projects rather than assigning every
+idea to a release in advance.
 
-The current priority is rebuilding Pascal's own ESPHome projects against the
-2026 framework so they can be cleaned up, validated, documented, and turned into
-reusable cookbook examples where appropriate.
+## Current Priorities
 
-## Current Focus
+- rebuild and review the general wiki pages
+- document board, common, peripheral, and sensor packages from their YAML
+- keep validation language aligned with recorded evidence
+- turn working personal projects into reproducible cookbook projects
+- improve boilerplates and samples as their supporting modules are reviewed
+- keep ESPHome compatibility notes current
 
-- review existing modules
-- clean up personal project YAML
-- validate projects honestly
-- document reusable modules
-- publish approved cookbook projects
+## Project Work
 
-## Future Roadmap
+- Room Sense has documented hardware-validated variants and remains the clearest
+  end-to-end framework example.
+- Weather Sense is in beta with staged board, sensor, wind, rain, and air-quality
+  work. Each variant page records its own gaps.
+- Hydro Sense remains a scaffold until its hardware and behaviour brief is
+  defined.
+- SmartPad work is being migrated into the cookbook with feature-specific
+  validation still in progress.
 
-Once the rebuild is further along, this page will track public roadmap items
-that people can discuss, request, and vote on.
+## Later Work
 
-## Suggestions
+- deeper module reference pages
+- wiring diagrams and troubleshooting examples where projects need them
+- more cookbook builds based on validated hardware
+- clearer release snapshots between `dev` and `main`
 
-Ideas for future cookbook projects are welcome. Please open a GitHub issue and
-mark it as a cookbook suggestion.
+Dates are intentionally omitted until a piece of work has a defined scope and
+evidence. Suggestions are welcome through
+[GitHub Issues](https://github.com/homeautomatorza/ESPHome-Modules/issues).

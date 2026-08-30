@@ -1,21 +1,40 @@
 # Features
 
-This page is a placeholder for the full feature guide.
+The framework focuses on maintainable ESPHome configuration rather than hiding
+ESPHome behind another system.
 
-The HAZA ESPHome Modular Framework is built around practical reuse, not magic.
-It improves day-to-day ESPHome work by making common device patterns easier to
-share, review, document, and troubleshoot.
+## Reusable Packages
 
-## Feature Areas
+Board, network, time, display, sensor, and peripheral configuration can be
+included where it is needed. Fixes to shared behaviour can then be reviewed in
+one place instead of copied into several devices.
 
-- reusable ESPHome packages
-- fewer copy-paste blocks
-- faster project starts
-- board-aware structure
-- common network, display, time, and core modules
-- reusable sensor and peripheral packages
-- boilerplates and cookbook projects
-- module metadata and documentation
-- honest validation tracking
+## Board-Aware Starting Points
 
-Detailed examples still need to be added.
+Board packages keep platform, memory, pin, bus, and onboard hardware details
+close to the board. Boilerplates combine supported board packages with a small
+base device configuration.
+
+## Three Recipe Types
+
+- Boilerplates provide a clean device base.
+- Samples demonstrate one sensor or coding pattern.
+- Projects document complete maker builds and their variants.
+
+## Evidence-Specific Status
+
+Config validation, compile validation, physical hardware testing, and
+documentation approval are recorded separately. A successful automated check
+is not relabelled as a hardware test.
+
+## Module Metadata
+
+Public YAML headers explain how to include the file, what it exposes, required
+versions, references, important limitations, and available validation evidence.
+Coverage is still being improved as the 2026 rebuild continues.
+
+## Local Overrides Remain Possible
+
+ESPHome packages do not prevent project-specific configuration. A device can
+include a shared package and still add or override behaviour where its hardware
+requires it. Review the resulting ESPHome configuration before flashing.
