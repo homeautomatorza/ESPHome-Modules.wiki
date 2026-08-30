@@ -1,4 +1,4 @@
-# HAZA ESPHome Modular Framework
+<img src="images/haza-wiki-hero.svg" alt="HAZA ESPHome Wiki: practical guides for installing, building, wiring, flashing, validating, and troubleshooting the modular framework">
 
 The HAZA framework is a collection of reusable ESPHome packages, boilerplates,
 samples, and cookbook projects. It grew from real devices that became difficult
