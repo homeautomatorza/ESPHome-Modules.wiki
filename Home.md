@@ -23,6 +23,7 @@ and validation notes as the authority for compatibility and test status.
 | Start from a clean device file | [Boilerplate Quick Start](boilerplate-quick-start) |
 | Understand the folder layout | [Framework Overview](framework-overview) |
 | Browse reusable packages | [Module Catalogue](module-catalogue) |
+| Review cookbook projects | [Project Guides](recipes-projects-index) |
 | Read test status correctly | [Validation](validation) |
 
 ## Documentation Map

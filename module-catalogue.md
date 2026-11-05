@@ -8,29 +8,24 @@ hardware. Read the YAML header before using a module.
 
 [Browse all board packages](https://github.com/homeautomatorza/ESPHome-Modules/tree/dev/boards).
 
-### ESP32
+### Packages with recorded hardware evidence
 
-- ESP32-C3: Basic, Espressif C3 Mini, MaTouch 3.5, OLED 0.42, and Super Mini
-- ESP32-C5: FireBeetle 2
-- ESP32-C6: FireBeetle 2 and Super Mini
-- Classic ESP32: D1 Mini, FireBeetle 2 ESP32-E variants, FireBeetle v4, and NodeMCU ESP32S
-- ESP32-P4: FireBeetle 2 AI Vision with hosted ESP32-C6 networking
-- ESP32-S2: Generic S2 and Lolin S2 Mini
-- ESP32-S3: FireBeetle 2, Super Mini, and generic N16R8
-- Specialist boards: HAZA Weather Station v1, Open Green Energy Weather Station v4, and WT32-ETH01
+| Board | Evidence and limits |
+| --- | --- |
+| ESP32-C3 Basic | SmartPad platform, OTA, API, logs and web smoke test; relay and metering function tests remain pending. |
+| ESP32-C3 Super Mini | Room Sense Basic hardware validation. |
+| ESP32-C5 FireBeetle 2 | Bare-board bring-up; external I2C, SPI and UART devices remain untested. |
+| ESP32-C6 Super Mini | Room Sense hardware stack; recipes override UART pins and do not establish default SPI operation. |
+| ESP32-S3 Super Mini | Hardware testing confirmed by Pascal, 2026-10-07; RGB LED GPIO48 confirmed; earlier GPIO8 entry corrected. Sunsynk recipe disables buses. |
+| ESP32-P4 FireBeetle 2 AI Vision | Beta core, PSRAM, hosted C6 networking and onboard microphone evidence; see header limitations. |
+| HAZA Weather Station v1 | Partial Weather Sense Basic hardware evidence; corrected LTR390 and battery calibration remain pending. |
 
-The ESP32-C3 Super Mini has current Room Sense Basic hardware evidence. The
-FireBeetle 2 ESP32-P4 AI Vision board has beta evidence for core, network,
-PSRAM, hosted C6 Wi-Fi, web, and onboard PDM microphone bring-up. Check their
-headers for limits and dates.
+Other boards awaiting hardware validation or a current retest are held in the
+private validation workspace. ESP8266 board packages currently require retesting.
+Their config/compile history does not establish current hardware compatibility.
 
-### ESP8266
-
-- D1 Mini
-- D1 Mini Pro
-
-These packages have config and compile history, but their headers record that a
-current hardware retest is still needed.
+Read the [Board Header Template](board-header-template) for the evidence fields
+and each package header for its actual versions, dates and test scope.
 
 ## Common Packages
 
@@ -40,6 +35,8 @@ current hardware retest is still needed.
 - `network/`: Wi-Fi, dynamic or fixed IP, web server, Bluetooth, Ethernet, and network secret includes
 - `time/`: Home Assistant and SNTP time sources
 - `display/`: shared colours, fonts, and glyphs
+- `addons/`: optional capabilities explicitly included by a project; see the
+  [Addons index](addons) for availability and development status
 
 Wi-Fi, fixed-IP Wi-Fi, web server, and Home Assistant time packages carry
 current Room Sense Basic hardware evidence. Other common packages retain their
@@ -64,10 +61,12 @@ The current display group contains DFRobot GDI packages for 0.96, 2.0, 2.8, and
 | I2C | AHT20/30, AS3935, BH1750, BME280, BME680, CCS811, ENS160, LTR390, MPU6050, SGP30, SGP40, SHT40, and SPS30 |
 | 1-Wire | DS18B20 |
 | UART | HLK-LD2410C minimal presence sensor |
+| Ultrasonic | AJ-SR04M waterproof ultrasonic distance |
 
 Current hardware evidence is recorded for AHT20/30, BH1750, SPS30, HC-SR501,
-XKC-Y25-T12V, and the minimal HLK-LD2410C package. Evidence applies to the
-specific module revision and setup described in each header.
+XKC-Y25-T12V, and the minimal HLK-LD2410C package. AJ-SR04M is a fresh beta
+module with config and compile evidence, pending hardware evidence. Evidence
+applies to the specific module revision and setup described in each header.
 
 ## Recipes
 
@@ -80,3 +79,15 @@ documented variants. Weather Sense remains beta, Hydro Sense is still being
 defined, and individual recipe pages carry the authoritative status.
 
 See [Validation](validation) before interpreting any catalogue status.
+
+## YAML explainers
+
+The wiki mirrors the configuration folders. Each YAML has a matching explainer;
+new pages remain drafts until reviewed.
+
+- [Boards](boards-index)
+- [Common](common-index)
+- [Fonts](fonts-index)
+- [Peripherals](peripherals-index)
+- [Sensors](sensors-index)
+- [Recipes](recipes-index)

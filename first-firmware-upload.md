@@ -193,6 +193,12 @@ ESPHome can discover the online device or ask which upload method to use. Keep a
 USB data cable nearby: network changes, broken firmware, lost OTA credentials,
 or a failed update may require another serial upload.
 
+For encrypted OTA on ESPHome `2026.9.0` or newer, configure `encryption:` under
+the `esphome` OTA platform to reuse the API encryption key. Existing devices
+that require an OTA password need a migration upload before that password can
+be removed. Follow [OTA encryption and migration](common-core-settings#ota-encryption-and-migration);
+API encryption alone does not require encrypted OTA.
+
 ## Troubleshooting
 
 | Problem | What to check |
