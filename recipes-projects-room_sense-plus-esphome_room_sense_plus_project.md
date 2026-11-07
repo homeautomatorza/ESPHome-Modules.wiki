@@ -1,10 +1,10 @@
-# HAZA Room Sense Plus Project
+# Room Sense Plus Project
 
-A complete device configuration for HAZA Room Sense Plus Project. It combines the packages listed below with any recipe-specific settings.
+A complete device configuration for Room Sense Plus Project. It combines the packages listed below with any recipe-specific settings.
 
-**Documentation status:** Draft for review. Based on the current YAML and its recorded header evidence.
+**Documentation status:** C3/ENS160 approved and frozen by Pascal on 2026-11-07. The C6/SGP30 alternate is outside this approval.
 
-[Configuration source](https://github.com/homeautomatorza/ESPHome-Modules/blob/dev/recipes/projects/room_sense/plus/esphome_room_sense_plus_project.yaml)
+[Configuration source](https://github.com/homeautomatorza/ESPHome-Modules/blob/main/recipes/projects/room_sense/plus/esphome_room_sense_plus_project.yaml)
 
 ## What it provides
 
@@ -21,14 +21,17 @@ Supply these substitutions in the device or included packages unless this file s
 
 | Substitution | Default in this file |
 | --- | --- |
-| `device_friendly_name` | `HAZA Room Sense Plus` |
+| `device_friendly_name` | `Room Sense Plus` |
 | `device_internal_name` | `haza_room_sense_plus` |
 | `device_sampling_time` | `30s` |
 | `device_wifi_name` | `haza-room-sense-plus` |
+| `github_url` | `https://github.com/homeautomatorza/ESPHome-Modules` |
+| `github_ref` | `79c989b279b55249b76417bd184105343a8d5798` |
+| `github_refresh` | `1d` |
 
 ## Use this recipe
 
-Use the YAML from its existing recipe folder so relative package paths resolve. If you copy it elsewhere, adapt those paths and retain the required secret bindings.
+Copy the C3/ENS160 YAML into your ESPHome configuration folder and supply the required secret bindings locally. Its shared packages are pinned to public revision `79c989b279b55249b76417bd184105343a8d5798`, verified against the tested production package cache. Keep that pin unchanged for this frozen release.
 
 ## Included packages
 
@@ -50,7 +53,8 @@ These are the recorded header claims, with their original versions and scope. Th
 - Recommended ESPHome: 2026.7.3 or newer
 - Config validated: ESPHome 2026.7.3
 - Compile validated: ESPHome 2026.7.3
-- Hardware validated: Private validation device, 2026-08-16
+- Hardware validated: C3/ENS160 production update passed OTA, startup-log review, ESPHome web and Home Assistant checks on 2026-11-07 with ESPHome 2026.10.1.
+- Final frozen recipe configuration: passed on ESPHome 2026.10.0 on 2026-11-07. No new compile was performed during the release review.
 - Validation status: ENS160 recipe passed compile, OTA upload, and web visual confirmation
 
 Read [Validation](validation) before treating an entry as tested hardware.
