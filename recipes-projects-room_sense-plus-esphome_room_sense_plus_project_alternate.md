@@ -1,10 +1,12 @@
 # HAZA Room Sense Plus Project - SGP30 Alternate
 
+This is the historical BME280/BH1750/SGP30 alternate. For the new SHT40/VEML7700/SGP40 build, see [Room Sense Plus C6 Alt](recipes-projects-room_sense-plus_c6-README).
+
 A complete device configuration for HAZA Room Sense Plus Project - SGP30 Alternate. It combines the packages listed below with any recipe-specific settings.
 
 **Documentation status:** Draft for review. Based on the current YAML and its recorded header evidence.
 
-[Configuration source](https://github.com/homeautomatorza/ESPHome-Modules/blob/dev/recipes/projects/room_sense/plus/esphome_room_sense_plus_project_alternate.yaml)
+[Configuration source](https://github.com/homeautomatorza/ESPHome-Modules/blob/79c989b279b55249b76417bd184105343a8d5798/recipes/projects/room_sense/plus/esphome_room_sense_plus_project_alternate.yaml)
 
 Configured sections: `substitutions`, `packages`, `esphome`, `status_led`, `uart`, `spi`.
 
@@ -59,7 +61,3 @@ References supplied with the YAML. Check the exact model or revision; availabili
 - [esphome.io — sgp30.html](https://esphome.io/components/sensor/sgp30.html)
 
 [Module catalogue](module-catalogue)
-
-<!-- Recipe guide links -->
-[Full project guide](recipes-projects-room_sense-plus-README) · [Validation](recipes-projects-room_sense-plus-documents-validation) · [Troubleshooting](recipes-projects-room_sense-plus-documents-troubleshooting) · [Changelog](recipes-projects-room_sense-plus-documents-changelog)
-<!-- End recipe guide links -->

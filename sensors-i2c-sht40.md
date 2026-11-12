@@ -2,7 +2,7 @@
 
 Provides SHT40 temperature and humidity readings with helper calculations.
 
-**Documentation status:** Draft for review. Based on the current YAML and its recorded header evidence.
+**Documentation status:** Approved by Pascal, 2026-11-12. Module version `2026.0.0`.
 
 [Configuration source](https://github.com/homeautomatorza/ESPHome-Modules/blob/dev/sensors/i2c/sht40.yaml)
 
@@ -81,8 +81,13 @@ These are the recorded header claims, with their original versions and scope. Th
 - Recommended ESPHome: 2026.6.0 or newer
 - Config validated: ESPHome 2026.7.3
 - Compile validated: ESPHome 2026.7.3
-- Hardware validated: Not yet
-- Validation status: Needs validation
+- Hardware validated: ESP32-C6 Super Mini with SHT40, 2026-11-11; web and HA temperature/humidity readings observed.
+- Validation status: Hardware tested and approved by Pascal, 2026-11-12.
+
+The C6 project also uses the Celsius temperature and humidity entities for SGP40
+compensation. Its configuration passed ESPHome `2026.10.0`; the running device
+reports a successful `2026.11.0b3` firmware build. No calibrated accuracy claim
+is made by those observations.
 
 Read [Validation](validation) before treating an entry as tested hardware.
 

@@ -58,7 +58,7 @@ The current display group contains DFRobot GDI packages for 0.96, 2.0, 2.8, and
 | Analogue | pH, TDS, SparkFun anemometer, rain gauge, and wind vane |
 | Binary | HC-SR501 PIR, TTP223 touch, and XKC-Y25-T12V liquid level |
 | Bluetooth | Mopeka Pro Check |
-| I2C | AHT20/30, AS3935, BH1750, BME280, BME680, CCS811, ENS160, LTR390, MPU6050, SGP30, SGP40, SHT40, and SPS30 |
+| I2C | AHT20/30, AS3935, BH1750, BME280, BME680, CCS811, ENS160, LTR390, MPU6050, SGP30, [SGP40](sensors-i2c-sgp40), SHT40, SPS30, and [VEML7700](sensors-i2c-veml7700) |
 | 1-Wire | DS18B20 |
 | UART | HLK-LD2410C minimal presence sensor |
 | Ultrasonic | AJ-SR04M waterproof ultrasonic distance |
