@@ -4,7 +4,7 @@
 
 Configures the ESP32-C6 Super Mini platform, RGB light, buses and MCU temperature diagnostics.
 
-**Documentation status:** Draft for review. Based on the current YAML and historical validation evidence retained below.
+**Documentation status:** Approved for development-channel publication on 2026-12-09; validation scope is recorded below.
 
 <br clear="all">
 
@@ -122,6 +122,14 @@ These settings come from the current YAML. **Configured** describes what the pac
 | Internal Temperature (F) | disabled_by_default | `true` | **configured** | Sets initial entity availability |  |
 
 ## Validation
+
+### Wi-Fi base configuration — PASS on ESPHome 2026.12.0b2
+
+The ESP32-C6 Super Mini Wi-Fi base configuration passed physical validation on 2026-12-09, tested by Pascal. The serial log identifies an ESP32-C6 rev0.2, successful setup and a Wi-Fi connection. The matching C6 web screenshot shows live diagnostics, channel 6, signal −62 dBm, online status, internal temperature and approximately ten minutes of uptime. The isolated C6 firmware build also passed on this ESPHome version.
+
+This is a hardware-validation pass for the board with the Wi-Fi base configuration. Unused LEDs, I2C, UART and SPI were disabled in the test device. Their separate validation history below is preserved.
+
+### Earlier validation history
 
 These claims were retained from the earlier YAML header when it was shortened on 2026-10-13. They preserve the original versions and scope; they are historical evidence, not a new validation run.
 

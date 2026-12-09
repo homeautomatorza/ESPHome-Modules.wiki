@@ -18,3 +18,7 @@ read each page for availability and the scope of its validation evidence.
 - [WiFi Fixed IP Component for ESP32](common-network-wifi_fixedip)
 - [Home Assistant Time Component](common-time-home_assistant)
 - [SNTP Time Component](common-time-sntp)
+
+## Optional chip-voltage diagnostic — 2026-12-09
+
+- [Optional ESP8266 chip voltage diagnostic](common-core-esp8266_vcc)

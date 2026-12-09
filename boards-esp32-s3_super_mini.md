@@ -4,7 +4,7 @@
 
 Configures the ESP32-S3 Super Mini platform, RGB light, buses, memory settings and MCU temperature diagnostics.
 
-**Documentation status:** Draft for review. Based on the current YAML and historical validation evidence retained below.
+**Documentation status:** Approved for development-channel publication on 2026-12-09; validation scope is recorded below.
 
 <br clear="all">
 
@@ -130,6 +130,16 @@ These settings come from the current YAML. **Configured** describes what the pac
 | Internal Temperature Temperature (F) | disabled_by_default | `true` | **configured** | Sets initial entity availability |  |
 
 ## Validation
+
+### Wi-Fi base configuration — PASS on ESPHome 2026.12.0b2
+
+The ESP32-S3 Super Mini Wi-Fi base configuration passed physical boot, Wi-Fi and web-interface checks on 2026-12-09, tested by Pascal. The serial log identifies an ESP32-S3 rev0.2, successful setup, Wi-Fi association and 2048 KB PSRAM available. The matching S3 web screenshot shows channel 6 and live signal diagnostics. The isolated S3 firmware build also passed on this ESPHome version. PSRAM detection is recorded separately from memory stress testing.
+
+Diagnostic follow-up: the initial screenshot shows 59.9°C and 150.6°F, whereas 59.9°C converts to 139.8°F. The template formula is correct and both sensors poll independently; different sample times are possible, but the startup log does not establish the cause. Check later aligned readings before closing this follow-up. The encrypted API initialized, but the supplied log has no client handshake and the screenshot's Status is off, so an API-client connection is not claimed here.
+
+The Wi-Fi/web base pass is separate from this diagnostic follow-up. Unused LEDs and expansion buses were disabled; their separate history below is preserved.
+
+### Earlier validation history
 
 These claims were retained from the earlier YAML header when it was shortened on 2026-10-13. They preserve the original versions and scope; they are historical evidence, not a new validation run.
 

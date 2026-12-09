@@ -4,7 +4,7 @@
 
 Configures the FireBeetle 2 ESP32-C5 platform, buses, onboard LED and MCU temperature diagnostics.
 
-**Documentation status:** Draft for review. Based on the current YAML and historical validation evidence retained below.
+**Documentation status:** Approved for development-channel publication on 2026-12-09; validation scope is recorded below.
 
 <br clear="all">
 
@@ -116,6 +116,14 @@ These settings come from the current YAML. **Configured** describes what the pac
 | Internal Temperature (F) | disabled_by_default | `true` | **configured** | Sets initial entity availability |  |
 
 ## Validation
+
+### Wi-Fi base configuration — PASS on ESPHome 2026.12.0b2
+
+The FireBeetle 2 ESP32-C5 Wi-Fi base configuration passed physical boot, Wi-Fi and web-interface checks on 2026-12-09, tested by Pascal. The serial log identifies ESP32-C5 rev1.0, successful setup and a Wi-Fi connection on channel 6 at −51 dBm. The initial association warning clears after connection. The matching web screenshot shows live Wi-Fi diagnostics and 30.2°C / 86.4°F, consistent to displayed precision. The isolated C5 firmware build also passed on this ESPHome version.
+
+This pass covers the tested Wi-Fi/web base. Unused LEDs, I2C, UART and SPI were disabled. Bluetooth, 5 GHz networking, external peripherals and an API-client handshake were not demonstrated by this evidence. The flash-chip message is an optimization advisory rather than a boot failure.
+
+### Earlier validation history
 
 These claims were retained from the earlier YAML header when it was shortened on 2026-10-13. They preserve the original versions and scope; they are historical evidence, not a new validation run.
 

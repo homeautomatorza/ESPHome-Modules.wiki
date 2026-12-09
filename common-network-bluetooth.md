@@ -2,7 +2,7 @@
 
 Configures Bluetooth LE scanning and diagnostic entities for devices that support this package.
 
-**Documentation status:** Draft for review. Based on the current YAML and its recorded header evidence.
+**Documentation status:** Approved for development-channel publication on 2026-12-09; validation scope is recorded below.
 
 [Configuration source](https://github.com/homeautomatorza/ESPHome-Modules/blob/dev/common/network/bluetooth.yaml)
 
@@ -19,8 +19,9 @@ Named entities or controls in this file:
 
 - Bluetooth LE Status
 - Bluetooth LE Devices Scanner
+- Bluetooth Switch
 
-Configured sections: `esp32_ble`, `esp32_ble_tracker`, `bluetooth_proxy`, `binary_sensor`, `text_sensor`.
+Configured sections: `esp32_ble`, `esp32_ble_tracker`, `bluetooth_proxy`, `binary_sensor`, `text_sensor`, `switch`.
 
 ## Configuration
 
@@ -42,7 +43,13 @@ packages:
 ## Behaviour and setup notes
 
 - Do not use with web server or screens with bluetooth unless there is a lot of RAM on the device!
-- Switches do not seen to work!
+- The native Bluetooth Switch was confirmed working by Pascal on the C3 with ESPHome `2026.12.0b2`. The commented alpha controls remain untested.
+
+### BLE Diagnostic web group
+
+The shared web-server package defines `ble_group` as **BLE Diagnostic**. This package assigns Bluetooth LE Status (with Pascal's Bluetooth icon), Bluetooth Switch and Bluetooth LE Devices Scanner to it, in that order. Include `common/network/webserver.yaml` for the named group.
+
+Pascal approved the rendered C3 layout on 2026-12-09 after confirming native switch OFF/ON operation. Scanning advertisements was also observed. Active proxy client connections and the commented alpha controls are outside that approval.
 
 ## Selected runtime settings
 
@@ -63,7 +70,13 @@ These are the recorded header claims, with their original versions and scope. Th
 - Hardware validated: Not yet
 - Validation status: Not tested
 
-Read [Validation](validation) before treating an entry as tested hardware.
+### C3 result on ESPHome 2026.12.0b2
+
+**PASS — current configuration hardware validated on the C3 Super Mini with ESPHome `2026.12.0b2`, approved by Pascal on 2026-12-09.** BLE scanning, native Bluetooth Switch OFF/ON, status and the BLE Diagnostic layout were observed or confirmed by Pascal. The current C3 configuration also passed isolated configuration validation and a complete firmware build with synthetic credentials on that version.
+
+The preceding “Not yet” entries preserve the historical pre-test header record and are superseded for this C3 configuration. Other-board behavior, active proxy-client connections and commented alpha controls remain separate tests. No additional compilation, upload or hardware operation was performed merely to record this approval.
+
+Read [Validation](validation) before extending this evidence to other boards or features.
 
 ## Where to find and references
 

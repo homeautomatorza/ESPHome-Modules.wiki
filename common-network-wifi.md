@@ -2,7 +2,7 @@
 
 Provides Wi-Fi diagnostic entities and radio controls. Pair it with the selected network connection package.
 
-**Documentation status:** Draft for review. Based on the current YAML and its recorded header evidence.
+**Documentation status:** Approved for development-channel publication on 2026-12-09; validation scope is recorded below.
 
 [Configuration source](https://github.com/homeautomatorza/ESPHome-Modules/blob/dev/common/network/wifi.yaml)
 
@@ -17,6 +17,7 @@ Provides Wi-Fi diagnostic entities and radio controls. Pair it with the selected
 
 Named entities or controls in this file:
 
+- Connected Channel
 - WiFi Signal dBm
 - WiFi Signal Percentage
 - IP Address
@@ -70,6 +71,14 @@ These values come from the implementation, not just the header. Bus IDs and refe
 | `${device_internal_name}_wifi_signal_db` | `update_interval` | `${device_sampling_time}` |
 | `${device_internal_name}_wifi_signal_percentage` | `platform` | `copy` |
 | `${device_internal_name}_wifi_signal_percentage` | `unit_of_measurement` | `%` |
+
+## Connected Channel — ESPHome 2026.12.0b2
+
+Revision `2026.0.2` adds the numeric `wifi_info.channel` diagnostic, named **Connected Channel**, with ID `${device_internal_name}_wifi_connected_channel`. It is disabled by default in Home Assistant and appears in the Wi-Fi Diagnostic web group. Enable the entity in Home Assistant when needed.
+
+The sensor publishes on Wi-Fi connection-state updates. Do not add `update_interval` under `channel`; ESPHome 2026.12.0b2 rejects it. Use ESPHome `2026.12.0b2` as this revision's supported baseline. Compatibility with older releases has not been established for the addition.
+
+Pascal confirmed operation on an ESP32-C3 Super Mini, with channel 6 displayed, and signed off the addition for ESPHome `2026.12.0b2` on 2026-12-09. Configuration schema checks also passed on that version. No compiler transcript was supplied; the running C3 result is the physical evidence. Other boards and reconnection behavior are not covered by this approval.
 
 ## Validation
 

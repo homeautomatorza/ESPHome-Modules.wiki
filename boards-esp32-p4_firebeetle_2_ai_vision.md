@@ -4,7 +4,7 @@
 
 Configures the FireBeetle 2 ESP32-P4 platform with its hosted ESP32-C6 networking and onboard microphone features.
 
-**Documentation status:** Draft for review. Based on the current YAML and historical validation evidence retained below.
+**Documentation status:** Approved for development-channel publication on 2026-12-09; validation scope is recorded below.
 
 <br clear="all">
 
@@ -149,6 +149,14 @@ These claims were retained from the earlier YAML header when it was shortened on
 - Compile validated: ESPHome 2026.7.3 local CLI, 2026-08-24
 - Hardware validated: ESPHome 2026.8.0 serial upload, serial log, and web checks for P4 core, PSRAM, hosted C6 Wi-Fi/network stack, and onboard PDM microphone, 2026-08-24
 - Validation status: Beta hardware-validated for core/network/audio bring-up. Bluetooth is excluded until hosted C6 BLE runtime support is stable on this board.
+
+### ESPHome 2026.12.0b2 — 2026-12-09
+
+Physical boot, hosted C6 Wi-Fi and web/base diagnostics passed. The ESP32-P4 reports revision 1.0 and two cores; 32768 KB PSRAM is detected. The web interface shows Connected Channel and live signal diagnostics, and the successful-boot marker is present after 60 seconds. PSRAM detection is not a memory stress test.
+
+The log reports an ESP-Hosted coprocessor major version mismatch and recommends updating the coprocessor from the host. Wi-Fi connects afterward, but resolution of the mismatch is not demonstrated. Keep this as an open compatibility follow-up. Two earlier quick boot attempts are reported; their cause is not established.
+
+This base test disabled the onboard microphone, expansion buses and LEDs. It does not revalidate audio, camera, display, Bluetooth, external peripherals or a Home Assistant API client connection. The earlier audio validation above remains historical.
 
 Read [Validation](validation) before treating an entry as tested hardware.
 

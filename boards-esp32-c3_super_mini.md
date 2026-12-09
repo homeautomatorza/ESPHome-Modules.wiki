@@ -4,7 +4,7 @@
 
 Configures the ESP32-C3 Super Mini platform, onboard status LED, I2C/UART/SPI buses and temperature diagnostics.
 
-**Documentation status:** Draft for review. Based on the current YAML and historical validation evidence retained below.
+**Documentation status:** Approved for development-channel publication on 2026-12-09; validation scope is recorded below.
 
 This is my favorite board to start any small project with. It is compact and versatile, with a good array of buses and enough flash and SRAM for most average projects.
 
@@ -123,6 +123,14 @@ package selects; it does not mean that every default has been physically tested.
 | `esphome.on_boot` | Priority / action | `-100` · `component.update` | **configured** | Publishes Board Model once after setup | Does not repeatedly poll constant metadata. |
 
 ## Validation
+
+### Wi-Fi base configuration — PASS
+
+Pascal approved the ESP32-C3 Super Mini board with its Wi-Fi base configuration as **hardware validated: PASS** on ESPHome `2026.12.0b2`, 2026-12-09. The physical board boots and runs, connects through Wi-Fi and the encrypted native API, and serves the web interface and base diagnostics, including Connected Channel. The C3 also passed the isolated firmware build on this ESPHome version.
+
+This is the board/Wi-Fi base validation result. The validation configuration disabled unused buses and LEDs; it does not validate every optional package assignment. The later UART and constant-metadata changes retain the evidence boundaries described below.
+
+### Earlier revisions and separate changes
 
 UART TX was corrected from GPIO19 to GPIO21 on 2026-10-13. RX remains on
 GPIO20. Configuration, compilation and physical UART validation of this change
